@@ -3,7 +3,7 @@ title: "Set up writeback to persist data"
 ---
 
 !!! info "Snapshot"
-    Source: [https://learn.microsoft.com/en-us/fabric/iq/plan/planning-writeback/planning-how-to-persist-data](https://learn.microsoft.com/en-us/fabric/iq/plan/planning-writeback/planning-how-to-persist-data) · Last updated on **2026-11-26**
+    Source: [https://learn.microsoft.com/en-us/fabric/iq/plan/planning-writeback/planning-how-to-persist-data](https://learn.microsoft.com/en-us/fabric/iq/plan/planning-writeback/planning-how-to-persist-data) · Last updated on **2026-11-29**
 
 <!-- /meta -->
 You can try [signing in](#) or changing directories.
@@ -14,116 +14,138 @@ Access to this page requires authorization. You can try changing directories.
 
 Summarize this article for me
 
-Planning supports exporting planning data to Fabric SQL databases. Write back budgets, forecasts, adjustments, and scenarios to keep planning data synchronized with enterprise systems. Unlike conventional BI and planning tools that require predefined database schemas and IT-managed writeback infrastructure, planning supports dynamic database configuration and runtime table creation.
+Turn your planning models into a live source of truth for the entire enterprise. With Writeback, you can push budgets, forecasts, and scenario adjustments directly to OneLake or SQL databases in Fabricâno rigid schemas or manual IT provisioning required. Tables are generated automatically at runtime, allowing your database structure to scale dynamically on the fly.
 
 ## Writeback use cases
 
-Maintain planning and analytics data in a single governed environment instead of exporting data manually. Common scenarios include:
+Keep planning and analytics data in a single governed environment instead of manually exporting data. Common scenarios include:
 
 - Save budget and forecast inputs directly to the data platform.
-- Store scenario planning results for further analysis.
+- Store scenario results for further analysis.
 - Capture manual adjustments made in planning sheets.
 - Synchronize planning data with enterprise data warehouses.
 
 ## Prerequisites
 
-Before you begin, make sure you have the following prerequisites in place:
+Before you begin, ensure you have the following prerequisites:
 
 - The planning sheet contains at least one row or column dimension.
-- Required permissions are assigned to users who perform writeback.
+- Assign required permissions to users who perform writeback. To learn more about user permissions, see [Manage security in planning](../planning-how-to-manage-security).
 - To use OneLake as the writeback destination, enable the corresponding tenant and workspace settings. To learn more about the settings, see [OneLake enablement tenant setting](../onelake-enablement-tenant-setting#enable-onelake-storage-for-new-plan-items). These settings apply to new plan items. For existing plan items, also [migrate the item to OneLake](../onelake-enablement-tenant-setting#migrate-existing-plan-items-to-onelake).
 
 ## Create a writeback destination
 
-Before writing back your planning data, configure a writeback destination, either OneLake or a Fabric SQL database. Hybrid configurations aren't supported.
+Before writing back your planning data, configure a writeback destination, either OneLake or a SQL database in Fabric. Hybrid configurations aren't supported.
 
 1. In the **Writeback** ribbon, select **Add Destination**.
-2. Select the **Storage Type** - based on this selection, your data is saved to a Fabric SQL database or directly in OneLake.
+2. Select the **Storage Type**. Based on this selection, your data is saved to a SQL database in Fabric or directly in OneLake.
 
    Note
 
-   - This setting is a one-time setting for a planning sheet. When you create subsequent destinations, you don't select the storage type.
-   - To switch to OneLake (or vice versa), delete all existing destinations before adding a destination of the new type.
+   - This setting is one-time for a planning sheet. When you create subsequent destinations, you aren't prompted to select the storage type.
+   - If you already configured a Fabric SQL database destination and want to switch to OneLake (or vice versa), you must delete all existing destinations before adding a destination of the new type.
+
+   [![Screenshot of selecting a Fabric SQL or OneLake writeback destination.](../media/planning-writeback/planning-how-to-persist-data/select-sql-onelake-destination.png)](../media/planning-writeback/planning-how-to-persist-data/select-sql-onelake-destination.png#lightbox)
 3. Configure the Fabric SQL or OneLake destination table and schema.
 
-### Fabric SQL destination
+   - [Configure a Fabric SQL destination](#tabpanel_1_fabric-sql-destination)
+   - [OneLake destination](#tabpanel_1_one-lake-destination)
 
-To add a Fabric SQL destination, follow these steps:
+   To add a Fabric SQL destination, follow these steps:
 
-1. Select an existing Fabric SQL database connection or select **+ Create Connection** to create a new one.
-2. Configure the database name:
+   1. Select an existing Fabric SQL database connection or select **+ Create Connection** to create a new one.
+   2. Configure the database name:
 
-   - Direct Selection: Choose **Database Item** to select a specific database.
-   - Environment-Based: Reference a variable library to automatically adapt database names across different environments (for example, Dev, Test, Prod). To learn more about using variable libraries in writeback, see [Use variables for writeback destinations and connections](../resources/cicd-planning#use-variables-for-writeback-destinations-and-connections).
-3. Select the database from the OneLake catalog or select the configured variable. Specify the schema name and table name.
+      - Direct Selection: Choose **Database Item** to select a specific database.
+      - Environment-Based: Reference a variable library to automatically adapt database names across different environments (for example, Dev, Test, Prod). To learn more about using variable libraries in writeback, see [Use variables for writeback destinations and connections](../resources/cicd-planning#use-variables-for-writeback-destinations-and-connections).
+   3. Select the database from the OneLake catalog or select the configured variable. Specify the schema name and table name.
 
-### OneLake
+      [![Screenshot of entering the schema, database and writeback destination table name.](../media/planning-writeback/planning-how-to-persist-data/configure-fabric-sql-database-schema-table-name.png)](../media/planning-writeback/planning-how-to-persist-data/configure-fabric-sql-database-schema-table-name.png#lightbox)
 
-To add a OneLake destination, enter the schema name and writeback table name.
+   To add a OneLake destination, enter the schema name and writeback table name.
 
-For either type of destination, finish the remaining settings:
+   [![Screenshot of configuring the schema and table name for OneLake destinations.](../media/planning-writeback/planning-how-to-persist-data/configure-onelake-schema-table-name.png)](../media/planning-writeback/planning-how-to-persist-data/configure-onelake-schema-table-name.png#lightbox)
+4. Under **Decimal Precision**, enter the number of decimal places to retain for numeric columns during writeback.
+5. Use **Text Length** to define the maximum length to write back for string columns (for example, length of all string columns = 512) or choose **Custom**.
+6. Select **Add** to create the writeback destination.
+7. In the **Writeback** ribbon, select **Manage** to view and edit your configured destinations. Any additional destinations you create also appear here.
 
-1. Enter the **Decimal Precision** to specify the number of digits after the decimal point for numeric columns.
-2. Use **Text Length** to define the maximum length for string columns (for example, length of all string columns = 512) or choose **Custom**.
-3. Select **Add** to create the writeback destination.
+   [![Screenshot of the Manage option in the Writeback ribbon for viewing and editing configured writeback destinations.](../media/planning-writeback/planning-how-to-persist-data/manage-writeback-destinations-option.png)](../media/planning-writeback/planning-how-to-persist-data/manage-writeback-destinations-option.png#lightbox)
 
-![Screenshot of creating a writeback destination.](../media/planning-writeback/planning-how-to-persist-data/create-writeback-destination.png)
+## Set the writeback type
 
-## Manage destinations
+Writeback types define both the structure of your target table and how data updates are tracked over time. Choose a row-based (Long) or column-based (Wide) format. Long and Wide update matching rows with current values, while Long with Changes and Wide with Changes write only modified values and retain change history.
 
-To view, update, or reuse configured destinations, go to **Writeback** > **Manage**.
+1. To configure your writeback structure, in the **Writeback** ribbon, select **WB Type.**
+2. Select the information icon for each writeback type to preview the writeback data structure.
 
-[![Screenshot of writeback destinations configured in the planning sheet.](../media/planning-writeback/planning-how-to-persist-data/manage-destination.png)](../media/planning-writeback/planning-how-to-persist-data/manage-destination.png#lightbox)
+   [![Screenshot of selecting the writeback type and previewing the data structure.](../media/planning-writeback/planning-how-to-persist-data/select-writeback-type-option.png)](../media/planning-writeback/planning-how-to-persist-data/select-writeback-type-option.png#lightbox)
+
+   Select one of the following types:
+
+   - Select **Long** to store measures as key-value pairs in a row-based format.
+   - Select **Wide** to store measures in a column-based format.
+   - Select **Long with Changes**. This format is the same as long format, but tracks only the changed values written back from the planning sheet.
+   - Select **Wide with Changes**. This format is the same as wide format, but tracks only the changed values written back from the planning sheet.
 
 ## Configure writeback settings
 
-Use writeback settings to configure how data entered in a planning sheet is saved back to the underlying data source. Writeback settings help ensure that planning data entered by users is stored correctly, consistently, and in a format that aligns with the organization's data model. Define the structure, filtering behavior, and data format used when writing planning values to the destination.
+Use writeback settings to configure how data entered in a planning sheet is saved back to the underlying data source. Writeback settings ensure planning data users enter is validated and stored in a format that aligns with the organization's data model. Define the structure, filtering behavior, and data format used when writing planning values to the destination.
 
-Configure settings from **Writeback > Settings**.
+To configure writeback settings, go to the **Writeback** ribbon and select **Settings.**
 
 - **General**: Defines the core settings for the writeback operation. For detailed information about general settings for writeback, see [Configure general settings for writeback](planning-how-to-configure-general-settings).
-- **Data**: Used to select and configure the measures and dimensions that participate in the writeback process.
-- **Destinations**: Defines where the planning data is written back, such as a database table or storage location.
-- **Advanced**: Provides more configuration options for controlling writeback behavior and system-level settings.
+- **Data**: Select the measures to write back and enable auto writeback. To learn more about data settings, see [Configure data settings for writeback](planning-how-to-configure-data-settings).
+- **Destinations**: View connection details, edit destination configurations, and delete and reset written back data. To learn more about managing destinations, see [Configure destination settings for writeback](planning-how-to-configure-destination-settings).
+- **Advanced**: Use formulas or null checks to validate writeback data. Rename semantic model columns to write them back under different names. To learn more about advanced settings, see [Configure advanced settings for writeback](planning-how-to-configure-advanced-settings).
 
-[![Screenshot of writeback settings.](../media/planning-writeback/planning-how-to-persist-data/writeback-settings.jpg)](../media/planning-writeback/planning-how-to-persist-data/writeback-settings.jpg#lightbox)
+## Run a writeback
 
-### Set the writeback type
+Initiate a writeback to save your planning data including budgets, forecasts, and adjustments directly to your configured destination.
 
-Control how data is structured in the writeback table. Go to **Writeback > Settings > Writeback Type**, and select one of the following types:
+1. Select **Writeback** > **Writeback** to run the operation. A progress notification and final confirmation message keep you updated throughout the process.
 
-- Select **Long** to store measures as key-value pairs in a row-based format.
-- Select **Wide** to store measures in a column-based format.
-- Select **Long with Changes**. This format is the same as long format, but tracks only the changed values written back from the planning sheet.
-- Select **Wide with Changes**. This format is the same as wide format, but tracks only the changed values written back from the planning sheet.
-
-[![Screenshot of selecting the writeback type.](../media/planning-writeback/planning-how-to-persist-data/select-writeback-type.jpg)](../media/planning-writeback/planning-how-to-persist-data/select-writeback-type.jpg#lightbox)
-
-## Perform writeback
-
-Follow the steps in this section to write back data from your planning sheet to the configured destination and view the writeback log.
-
-1. Write back scenarios, forecasts, data inputs, and comments to the designated data platform. Select **Writeback** > **Writeback** to trigger a writeback. After completion, a confirmation message is displayed.
-
-   [![Screenshot of writeback completion notification.](../media/planning-writeback/planning-how-to-persist-data/writeback-status.jpg)](../media/planning-writeback/planning-how-to-persist-data/writeback-status.jpg#lightbox)
-2. Open the destination database to view the writeback data.
+   [![Screenshot of selecting Writeback from the Writeback menu to run the operation, with a progress notification displayed.](../media/planning-writeback/planning-how-to-persist-data/trigger-writeback-instance.png)](../media/planning-writeback/planning-how-to-persist-data/trigger-writeback-instance.png#lightbox)
+2. If you set your destination storage to Fabric SQL, open the database to query and review your written-back planning data.
 
    Important
 
-   Authorized database access only
+   **Authorized database access only**
 
-   Always query your writeback data by using your configured destination database. Don't access or query the internal \_\_fabric\_plan\_sys\_db database, as it's reserved strictly for system operations and app storage.
+   Always query your writeback data by using your configured destination database. Don't access or query the internal `__fabric_plan_sys_db` database, as it's reserved strictly for system operations and app storage.
+3. After the initial writeback, you can add or remove row or column dimensions as you build your report. You can drop and recreate the table with the updated structure before the next writeback.
 
-   [![Screenshot of data written back to a Fabric SQL destination.](../media/planning-writeback/planning-how-to-persist-data/writeback-destination-data.png)](../media/planning-writeback/planning-how-to-persist-data/writeback-destination-data.png#lightbox)
-3. After the initial writeback, you might need to add or remove row or column dimensions as you build your planning sheet. If the destination structure must change because of these updates, drop and re-create the table with the updated structure before the next writeback.
+   [![Screenshot of the option to drop and writeback table mismatch notification.](../media/planning-writeback/planning-how-to-persist-data/writeback-table-mismatch-notification.png)](../media/planning-writeback/planning-how-to-persist-data/writeback-table-mismatch-notification.png#lightbox)
 
-   [![Screenshot of destination structure mismatch.](../media/planning-writeback/planning-how-to-persist-data/writeback-table-mismatch.png)](../media/planning-writeback/planning-how-to-persist-data/writeback-table-mismatch.png#lightbox)
-4. Writeback logs include milestones, payload size, and writeback duration. Select **Writeback** > **Logs** to view the writeback logs.
+### Viewing data written back to OneLake
 
-   [![Screenshot of writeback logs.](../media/planning-writeback/planning-how-to-persist-data/writeback-logs.jpg)](../media/planning-writeback/planning-how-to-persist-data/writeback-logs.jpg#lightbox)
-5. Select a writeback ID to view detailed information about a specific writeback instance.
+When you write back to OneLake, you can analyze your table in a lakehouse by [creating a OneLake shortcut](../../../onelake/shortcuts/create-onelake-shortcut#create-a-shortcut) directly to the destination table. In the **Select a data source type** window, choose the plan item that contains the planning sheet with your writeback destination, and select **Next** to browse its tables.
 
-   [![Screenshot of writeback logs with payload size, milestones, and duration.](../media/planning-writeback/planning-how-to-persist-data/writeback-detailed-logs.png)](../media/planning-writeback/planning-how-to-persist-data/writeback-detailed-logs.png#lightbox)
+[![Screenshot of selecting the plan with the writeback destination as the data source for a OneLake shortcut.](../media/planning-writeback/planning-how-to-persist-data/select-plan-onelake-catalog.png)](../media/planning-writeback/planning-how-to-persist-data/select-plan-onelake-catalog.png#lightbox)
+
+Select the table to analyze and select **Next**. Verify the details and select **Create**.
+
+[![Screenshot of selecting the WB_FORECAST table to create a OneLake shortcut.](../media/planning-writeback/planning-how-to-persist-data/create-onelake-shortcut.png)](../media/planning-writeback/planning-how-to-persist-data/create-onelake-shortcut.png#lightbox)
+
+Review the data written back to OneLake.
+
+[![Screenshot of the writeback data in the WB_FORECAST destination table in OneLake.](../media/planning-writeback/planning-how-to-persist-data/view-writeback-data-destination-table.png)](../media/planning-writeback/planning-how-to-persist-data/view-writeback-data-destination-table.png#lightbox)
+
+## View writeback logs
+
+Writeback logs capture comprehensive audit details, including the payload size, execution milestones, total duration, writeback type, and initiating user.
+
+Note
+
+Existing writeback logs are preserved even when switching your writeback destination storage between OneLake and Fabric SQL.
+
+To view past writeback instances, in the **Writeback** ribbon, select **Logs**.
+
+[![Screenshot of the writeback logs window that shows the job ID, duration, writeback type, and started by user name.](../media/planning-writeback/planning-how-to-persist-data/view-writeback-log-history.png)](../media/planning-writeback/planning-how-to-persist-data/view-writeback-log-history.png#lightbox)
+
+Select a particular writeback ID to view detailed information.
+
+[![Screenshot of the detailed writeback log for a selected ID, showing status, duration, filter, writeback type, and started by.](../media/planning-writeback/planning-how-to-persist-data/writeback-detailed-log-window.png)](../media/planning-writeback/planning-how-to-persist-data/writeback-detailed-log-window.png#lightbox)
 
 ---
 
