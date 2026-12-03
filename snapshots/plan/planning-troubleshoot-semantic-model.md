@@ -1,16 +1,16 @@
 ---
-title: "Troubleshoot common issues in planning"
+title: "Troubleshoot common issues"
 ---
 
 !!! info "Snapshot"
-    Source: [https://learn.microsoft.com/en-us/fabric/iq/plan/planning-troubleshoot-semantic-model](https://learn.microsoft.com/en-us/fabric/iq/plan/planning-troubleshoot-semantic-model) · Last updated on **2026-10-01**
+    Source: [https://learn.microsoft.com/en-us/fabric/iq/plan/planning-troubleshoot-semantic-model](https://learn.microsoft.com/en-us/fabric/iq/plan/planning-troubleshoot-semantic-model) · Last updated on **2026-12-02**
 
 <!-- /meta -->
 You can try [signing in](#) or changing directories.
 
 Access to this page requires authorization. You can try changing directories.
 
-# Troubleshoot common issues in planning
+# Troubleshoot common issues
 
 Summarize this article for me
 
@@ -68,17 +68,23 @@ Ensure that you followed all the steps explained in this article: [Share a plan 
 
 This article explains how to share a plan item with a user who isn't a member of the workspace by using item sharing, specifically focusing on granting access to the semantic model associated with the plan.
 
-## User can't access Fabric SQL data in PowerTable due to insufficient permissions
+## User can't access Fabric SQL database data in PowerTable due to insufficient permissions
 
-A user might be unable to access the database or retrieve table and schema information even when the database is shared with the user with **Read all data** permission.
+A user might be unable to access database data or retrieve table and schema information in PowerTable, even when the Fabric SQL database is shared with them.
 
 ### Cause
 
-PowerTable supports database-level row-level security (RLS). When you share the database with a user, the user can access the database data but might not have explicit permission to read system information, such as the available schemas and tables. PowerTable requires access to this system information to perform lookups. As a result, when you share the table app with the user, they might be unable to view the database data.
+Sharing a Fabric SQL database with a user grants the **Read** item permission, which allows the user to connect to the database. However, this permission alone doesn't grant access to the database data.
+
+To read database data, the user also needs the appropriate SQL permissions or the **ReadData** item permission. Without the required access, PowerTable might be unable to retrieve the data and metadata it needs to display database records and perform lookups.
 
 ### Resolution
 
-Grant the user the required database-level access by using one of the following methods.
+Grant the user the required database access by using one of the following methods.
+
+Note
+
+Share the SQL database in Fabric with the user before configuring SQL permissions. For Option 1, also [create a database user for the Microsoft Entra identity](../../database/sql/authentication#create-database-users-for-microsoft-entra-identities) if one doesn't already exist. Sharing the database doesn't create this user object. The role-management UI in Option 2 creates it automatically.
 
 #### Option 1: Grant SELECT permission
 
@@ -88,18 +94,31 @@ Run the following query in the corresponding Fabric SQL database:
 GRANT SELECT TO [mailId];
 ```
 
-Replace `[mailId]` with the email address of the user to share the PowerTable app with.
+Replace `[mailId]` with the email address of the user you want to share the PowerTable app with.
+
+This grants database-level SELECT permission, allowing the user to read data from all applicable user tables and views in the database.
 
 #### Option 2: Add the user to the `db_datareader` role
 
 1. In the Fabric SQL database, go to **Security** > **Manage SQL security**.
-2. Select **`db_datareader`** role.
+2. Select the **`db_datareader`** role.
 3. Select **Manage access**.
-4. Add the user to the role.
+4. Add the user by entering their name or email address.
+5. Select **Add**.
+6. If the user doesn't have Read item permission, select **Share database**, then select **Grant** in the **Grant people access** dialog.
+7. Select **Save** to save the role membership.
 
 [![Screenshot of Fabric SQL database Manage SQL security pane with db_datareader role selected and Manage access button highlighted.](media/planning-troubleshoot-semantic-model/manage-sql-security.png)](media/planning-troubleshoot-semantic-model/manage-sql-security.png#lightbox)
 
-After you grant the required access, the user can access the database schema and table information that PowerTable needs.
+After you grant the required access, the user can read the database data and access the corresponding table and schema information that PowerTable needs.
+
+Note
+
+The `db_datareader` role grants read access to all user tables and views in the database. Similarly, the `db_datawriter` role grants insert, update, and delete permissions on all user tables.
+
+If you want to grant write access to PowerTable records, you can add the user to the `db_datawriter` role. However, this grants broader write access than might be necessary.
+
+To follow the principle of least privilege, grant only the required `SELECT`, `INSERT`, `UPDATE`, and `DELETE` permissions on the specific tables that PowerTable uses. Retain the Read item permission for database connectivity and remove broader data access, including ReadData, database-wide SELECT grants, and SQL role memberships that provide broader access. Also check for permissions inherited through group memberships and workspace roles.
 
 ---
 
