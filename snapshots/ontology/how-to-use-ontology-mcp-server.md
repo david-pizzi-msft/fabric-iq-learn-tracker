@@ -3,7 +3,7 @@ title: "Consume ontology (preview) as an MCP server"
 ---
 
 !!! info "Snapshot"
-    Source: [https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-mcp-server](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-mcp-server) · Last updated on **2026-11-17**
+    Source: [https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-mcp-server](https://learn.microsoft.com/en-us/fabric/iq/ontology/how-to-use-ontology-mcp-server) · Last updated on **2026-12-04**
 
 <!-- /meta -->
 You can try [signing in](#) or changing directories.
@@ -21,6 +21,8 @@ Important
 This feature is in [preview](../../fundamentals/preview).
 
 Note
+
+The Ontology MCP endpoint URL is subject to change in future releases. Consumers should avoid hardcoding the URL in their applications or integrations.
 
 Due to a known issue, you can't currently use Service Principal to access the ontology MCP.
 
