@@ -3,7 +3,7 @@ title: "CI/CD for planning in Fabric"
 ---
 
 !!! info "Snapshot"
-    Source: [https://learn.microsoft.com/en-us/fabric/iq/plan/resources/cicd-planning](https://learn.microsoft.com/en-us/fabric/iq/plan/resources/cicd-planning) · Last updated on **2026-10-27**
+    Source: [https://learn.microsoft.com/en-us/fabric/iq/plan/resources/cicd-planning](https://learn.microsoft.com/en-us/fabric/iq/plan/resources/cicd-planning) · Last updated on **2026-12-13**
 
 <!-- /meta -->
 You can try [signing in](#) or changing directories.
@@ -58,6 +58,14 @@ When you make changes to an existing plan, delete a plan, or create a new plan, 
 
 Create a deployment pipeline to promote plan items from development to test and production workspaces. To learn more about deployment pipelines in Fabric, see [Introduction to deployment pipelines](/en-us/fabric/cicd/deployment-pipelines/intro-to-deployment-pipelines?tabs=new-ui).
 
+Important
+
+Multi-stage capacity billing
+
+When Dev, Test, and Prod workspaces each run on separate Fabric capacities, a user working across multiple stages can trigger separate capacity consumption in each environment rather than a single combined charge. Plan your capacity assignment across Dev, Test, and Prod stages accordingly.
+
+Review [user sessions](user-sessions-planning) to see how usage is tracked, and see [billing](billing-fabric-plan) to manage your meter settings.
+
 Fabric's lineage view helps you track item dependencies. When the plan and semantic model reside in the same workspace and deployment pipeline, deploy the semantic model to the target workspace at least once, either before or together with the plan. This step establishes the connection to the semantic model in the target workspace. For semantic models in other workspaces, follow the stand-alone or separate-pipeline scenarios in the next section.
 
 [![Screenshot of lineage view showing the plan connected to the semantic model in the source workspace.](../media/resources/cicd-planning/source-workspace-plan-item-lineage.png)](../media/resources/cicd-planning/source-workspace-plan-item-lineage.png#lightbox)
@@ -83,6 +91,10 @@ The following steps describe how to deploy a plan when the plan and semantic mod
 6. Open the plan in the target workspace. Fabric automatically retains the semantic model connection and loads the data.
 
    [![Screenshot of plan connecting to semantic model from the target workspace.](../media/resources/cicd-planning/plan-semantic-model-connection-data-loaded.png)](../media/resources/cicd-planning/plan-semantic-model-connection-data-loaded.png#lightbox)
+
+Tip
+
+You can automate planning deployments in CI/CD workflows using a service principal identity, provided the service principal is enabled in Fabric tenant settings, has Admin permission on the deployment pipeline, and has at least the Contributor role on both the source and target workspaces. For more information, see [Deployment pipeline permissions](../../../cicd/deployment-pipelines/understand-the-deployment-process#permissions).
 
 ## Deploy planning items with stand-alone semantic models
 
