@@ -25,6 +25,12 @@
       "updated": "2026-12-01",
       "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/declarative-agent"
     },
+    "connectors/excel-agent": {
+      "checked": "2026-12-16",
+      "title": "Fabric IQ in Excel agent (preview)",
+      "updated": "2026-12-16",
+      "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/excel-agent"
+    },
     "connectors/fabric-iq-mcp": {
       "checked": "2026-12-16",
       "title": "Get started with the Fabric IQ MCP server",
@@ -64,7 +70,7 @@
     "connectors/overview": {
       "checked": "2026-12-16",
       "title": "Fabric IQ integrations overview",
-      "updated": "2026-11-26",
+      "updated": "2026-12-16",
       "url": "https://learn.microsoft.com/en-us/fabric/iq/connectors/overview"
     },
     "get-started-with-fabric-iq": {
