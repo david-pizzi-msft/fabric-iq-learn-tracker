@@ -3,10 +3,20 @@ title: "PowerTable general FAQ"
 ---
 
 !!! info "Snapshot"
-    Source: [https://learn.microsoft.com/en-us/fabric/iq/plan/resources/powertable-general-faq](https://learn.microsoft.com/en-us/fabric/iq/plan/resources/powertable-general-faq) · Last updated on **2026-08-31**
+    Source: [https://learn.microsoft.com/en-us/fabric/iq/plan/resources/powertable-general-faq](https://learn.microsoft.com/en-us/fabric/iq/plan/resources/powertable-general-faq) · Last updated on **2026-12-17**
 
 <!-- /meta -->
-You can try [signing in](#) or changing directories.
+Documentation index: https://learn.microsoft.com/llms.txt
+
+Table of contents 
+
+Exit editor mode
+
+---
+
+Note
+
+Access to this page requires authorization. You can try [signing in](#) or changing directories.
 
 Access to this page requires authorization. You can try changing directories.
 
@@ -33,7 +43,7 @@ If you start with a CSV or Excel file, you must first import the data into a Fab
 
 Creating a Fabric SQL database also creates a companion SQL analytics endpoint with the same name. This behavior is expected.
 
-PowerTable connects *directly* to the Fabric SQL database, so you don't need to configure or use the SQL analytics endpoint when working with PowerTable.
+PowerTable connects *directly* to the Fabric SQL database.
 
 ## Do the names I choose for the Fabric SQL database and the plan item matter?
 
