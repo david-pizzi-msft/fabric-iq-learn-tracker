@@ -3,10 +3,20 @@ title: "Configure filter context awareness"
 ---
 
 !!! info "Snapshot"
-    Source: [https://learn.microsoft.com/en-us/fabric/iq/plan/planning-how-to-configure-filter-context](https://learn.microsoft.com/en-us/fabric/iq/plan/planning-how-to-configure-filter-context) · Last updated on **2026-10-21**
+    Source: [https://learn.microsoft.com/en-us/fabric/iq/plan/planning-how-to-configure-filter-context](https://learn.microsoft.com/en-us/fabric/iq/plan/planning-how-to-configure-filter-context) · Last updated on **2026-12-23**
 
 <!-- /meta -->
-You can try [signing in](#) or changing directories.
+Documentation index: https://learn.microsoft.com/llms.txt
+
+Table of contents 
+
+Exit editor mode
+
+---
+
+Note
+
+Access to this page requires authorization. You can try [signing in](#) or changing directories.
 
 Access to this page requires authorization. You can try changing directories.
 
@@ -28,6 +38,12 @@ You can use filters such as the *Continent* and *Year* filters to narrow the dat
 
 [![Screenshot of a planning sheet showing Gross Profit USD by category for 2026 Qtr 1 and Qtr 2, with Year filtered to 2026 and Continent to Americas and Asia Pacific.](media/planning-how-to-configure-filter-context/continent-year-filters.png)](media/planning-how-to-configure-filter-context/continent-year-filters.png#lightbox)
 
+Note
+
+To add a dimension filter that isn't available, select **+** in the **Page level** or **Global level** sections in the filter pane, and select the dimension you want to add as a filter.
+
+Page level filters scope to the current sheet and global level filters apply to all sheets in an item.
+
 In the following image, you add a comment that is specific to the Asia Pacific region.
 
 [![Screenshot of a planning sheet filtered to Asia Pacific, with a comment on Milk & Cream Qtr 2 reading 'Include profit from skim milk for Asia Pacific region.'.](media/planning-how-to-configure-filter-context/add-comment-after-filter.png)](media/planning-how-to-configure-filter-context/add-comment-after-filter.png#lightbox)
@@ -45,7 +61,7 @@ This article explains how to configure filter context and describes its effects 
 1. To enable context awareness, select **Planning** > **Filter context** > **Settings**.
 
    [![Screenshot of the Planning tab with the Filter context dropdown expanded, showing the Settings option highlighted.](media/planning-how-to-configure-filter-context/select-filter-context.png)](media/planning-how-to-configure-filter-context/select-filter-context.png#lightbox)
-2. Turn on the **Filter Context** switch in **Filter Context Settings**. This action also turns on the **Notes** and **Comments** switches to make notes and comments respond dynamically to filter selections.
+2. Turn on **Enable Filter Context** in **Filter Context Settings**. This action also turns on the **Notes** and **Comments** switches and attaches them to the sheet's filtered context so they respond dynamically to filter selections.
 
    [![Screenshot of the Filter Context Settings dialog with the Filter Context, Notes, and Comments switches turned on and highlighted.](media/planning-how-to-configure-filter-context/toggle-on-filter-context.png)](media/planning-how-to-configure-filter-context/toggle-on-filter-context.png#lightbox)
 3. In the **Configure Dimensions** box, select the dimensions that you want to use as filters.
@@ -54,7 +70,7 @@ This article explains how to configure filter context and describes its effects 
 4. Select **Save**. If the planning sheet contains existing elements like notes or comments, a confirmation prompt appears asking you if it can remove them. Select **Confirm** to proceed.
 
    [![Screenshot of Filter Context Settings with Save highlighted and a Confirm Action dialog on top, with the Confirm button highlighted.](media/planning-how-to-configure-filter-context/save.png)](media/planning-how-to-configure-filter-context/save.png#lightbox)
-5. The selected dimensions appear as **separate context filters** in the **Filter** pane. Use these filters to filter the planning sheet data.
+5. The selected dimensions appear as **separate context filters**. Use these filters to filter the planning sheet data.
 
    [![Screenshot of the Filter pane with the Context section highlighted, showing Continent and Sub Region context filters beside a Gross Profit planning sheet.](media/planning-how-to-configure-filter-context/context-filter.png)](media/planning-how-to-configure-filter-context/context-filter.png#lightbox)
 
@@ -66,16 +82,20 @@ This article explains how to configure filter context and describes its effects 
 2. Change the filter selection, and then enter another note or comment.
 3. Filter context displays the relevant notes and comments based on the filter selection.
 
-   [![Animation of a Gross Profit planning sheet showing different comments appear as the Continent context filter selection changes.](media/planning-how-to-configure-filter-context/filter-context-comments.gif)](media/planning-how-to-configure-filter-context/filter-context-comments.gif#lightbox)
+   [![Animation of a Gross Profit planning sheet showing different comments appear as the Continent context filter selection changes.](media/planning-how-to-configure-filter-context/filter-context.gif)](media/planning-how-to-configure-filter-context/filter-context.gif#lightbox)
 4. Filter context works for multiple dimension selections as well. Select all the dimensions you want to use as filters while [configuring filter context](#set-up-filter-context).
 
 ## Filter context in sheet headers
 
 Configure the filter context for the dimensions you want to use in the header. Then, select those dimensions when configuring the header presets.
 
-For example, if you want to display *Continent* and *Year* dimensions in the header that change dynamically based on applied filters, configure filter context for both these dimensions and then select them in header presets.
+For example, if you want to display *Continent* and *Year* dimensions in the header that change dynamically based on applied filters, configure filter context for both these dimensions and then select them one by one in header presets.
 
 [![Screenshot of header preset Filter menu listing Continent and Year, both highlighted.](media/planning-how-to-configure-filter-context/configure-header-preset.png)](media/planning-how-to-configure-filter-context/configure-header-preset.png#lightbox)
+
+The header preset looks as shown in the following image, with dynamic filter labels and value placeholders. Format the appearance, style, and fonts as needed.
+
+[![Screenshot of a planning sheet header in edit mode, showing dynamic filter label and value placeholders for Continent and Year.](media/planning-how-to-configure-filter-context/filters-header.png)](media/planning-how-to-configure-filter-context/filters-header.png#lightbox)
 
 In the following image, header presets dynamically reflect the current filter selections, helping users quickly understand the data displayed in the planning sheet.
 
@@ -146,9 +166,7 @@ Then, integrate the required measures from the query into the planning sheet fro
 
 Because the planning sheet displays data at the year level while the Infobridge source contains data at the quarter level, the quarterly discount values are aggregated for each year in the yearly profitability report.
 
-The integrated values also respond to the selected *Continent* context filter, so you can view the values for the selected continent.
-
-[![Animation of a planning sheet where selecting a different Continent context filter updates the integrated Promo Sales percentage values for 2025 and 2026.](media/planning-how-to-configure-filter-context/context-filter-connected-plan.gif)](media/planning-how-to-configure-filter-context/context-filter-connected-plan.gif#lightbox)
+The integrated query values also respond to the selected *Continent* context filter, so you can view the values for the selected continent.
 
 ---
 
