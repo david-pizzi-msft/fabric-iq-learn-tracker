@@ -3,10 +3,20 @@ title: "Migration to OneLake - Native planning engine in Fabric plan"
 ---
 
 !!! info "Snapshot"
-    Source: [https://learn.microsoft.com/en-us/fabric/iq/plan/onelake-enablement-tenant-setting](https://learn.microsoft.com/en-us/fabric/iq/plan/onelake-enablement-tenant-setting) · Last updated on **2026-11-26**
+    Source: [https://learn.microsoft.com/en-us/fabric/iq/plan/onelake-enablement-tenant-setting](https://learn.microsoft.com/en-us/fabric/iq/plan/onelake-enablement-tenant-setting) · Last updated on **2026-12-23**
 
 <!-- /meta -->
-You can try [signing in](#) or changing directories.
+Documentation index: https://learn.microsoft.com/llms.txt
+
+Table of contents 
+
+Exit editor mode
+
+---
+
+Note
+
+Access to this page requires authorization. You can try [signing in](#) or changing directories.
 
 Access to this page requires authorization. You can try changing directories.
 
@@ -123,6 +133,7 @@ This setting is available at **Workspace settings** > **Delegated Settings** > *
 - All new plan items start in native planning engine mode. They use OneLake as the default storage for plan artifact metadata.
 - Plan doesn't prompt you to set up a Fabric SQL connection for collaboration.
 - Plan prompts you to configure a Fabric SQL connection and destination only when you select a Fabric SQL database as the writeback destination. You also need a Fabric SQL connection to create a PowerTable sheet.
+- **Migrate to OneLake** option is available for you to turn on under **Manage Connections** > **Storage**.
 
 ### What next
 
@@ -141,7 +152,8 @@ Use the following steps to migrate an existing plan item's storage to OneLake.
 
 Important
 
-After you migrate an existing plan item to OneLake, you can't migrate it back to Fabric SQL database storage. Back-migration to Fabric SQL isn't supported.
+- After you migrate an existing plan item to OneLake, you can't migrate it back to Fabric SQL database storage. Back-migration to Fabric SQL isn't supported.
+- The cell edit history in the audit log is reset. Only edits that you make after migration are logged as new history in the audit log.
 
 ### Steps to migrate
 
@@ -188,9 +200,21 @@ To use OneLake as your writeback destination, select it while configuring the wr
 
 A Fabric administrator turns on **Store new Plan items in OneLake** in **Tenant settings**. The setting can be delegated so that capacity and workspace admins can enable or disable it, and it's then turned on for each workspace in **Workspace settings** â **Plan settings**. See [Enable OneLake storage for new plan items](#enable-onelake-storage-for-new-plan-items).
 
+### Who can migrate?
+
+Users with **Edit** access to planning sheets can initiate the migration process for an item. This typically includes users with **Stakeholder** and **Planner** roles.
+
 ### Do existing plan items change when I turn it on?
 
 No. The setting applies to new plan items. Existing items keep running on the previous planning engine until you migrate them, or until the automatic migration at general availability.
+
+### Does cell history include edits made before migrating to OneLake?
+
+No. The audit cell history is available for edits made after the planning item is migrated to OneLake. It doesn't include edits made before migration.
+
+### Why don't I see the Storage tab in Manage Connections?
+
+The **Storage** tab appears in **Manage Connections** only after the **Store new Plan items in OneLake** tenant setting is enabled and the corresponding workspace is included in the setting. Enable the tenant and workspace settings for OneLake enablement to make the **Storage** tab and migration options available.
 
 ### Is Fabric SQL still needed?
 
